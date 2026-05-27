@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0cc6e;
+  --gold-dark: #a07828;
+  --emerald: #1a6b4a;
+  --emerald-light: #2a9c6e;
+  --cream: #fdf6e3;
+  --night: #06090f;
+  --indigo: #0d1b3e;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: var(--night);
+  font-family: 'Hind Siliguri', sans-serif;
+  color: var(--cream);
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* Sky background */
+.sky {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 10%, #1a2a5e 0%, #0a1128 40%, #06090f 100%);
+  z-index: 0;
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur) ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0.15; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Moon */
+.moon-wrap {
+  position: fixed;
+  top: 30px;
+  right: 60px;
+  z-index: 2;
+}
+.moon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9e0, #f0cc6e 40%, #c8952b 100%);
+  box-shadow:
+    0 0 20px rgba(212,168,67,0.6),
+    0 0 60px rgba(212,168,67,0.3),
+    0 0 120px rgba(212,168,67,0.15);
+  animation: moonPulse 5s ease-in-out infinite alternate;
+  position: relative;
+}
+.moon::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 60px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.08);
+}
+.moon::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 50px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+}
+@keyframes moonPulse {
+  from { box-shadow: 0 0 20px rgba(212,168,67,0.6), 0 0 60px rgba(212,168,67,0.3); }
+  to   { box-shadow: 0 0 30px rgba(212,168,67,0.9), 0 0 90px rgba(212,168,67,0.5), 0 0 150px rgba(212,168,67,0.2); }
+}
+
+/* Floating lanterns */
+.lanterns {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.lantern {
+  position: absolute;
+  bottom: -80px;
+  animation: riseLantern var(--speed) ease-in infinite;
+  opacity: 0;
+}
+.lantern-body {
+  width: 22px;
+  height: 30px;
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  box-shadow: 0 0 15px var(--col), 0 0 30px var(--col);
+}
+.lantern-body::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 8px;
+  background: rgba(255,255,255,0.4);
+}
+.lantern-string {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.3);
+  margin: 0 auto;
+}
+@keyframes riseLantern {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.9; }
+  80%  { opacity: 0.7; }
+  100% { transform: translateY(-110vh) translateX(30px); opacity: 0; }
+}
+
+/* Geometric Islamic pattern overlay */
+.pattern-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(60deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-60deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 60px 60px;
+}
+
+/* Fireworks */
+.fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: sparkFly var(--t) ease-out forwards;
+  opacity: 0;
+}
+@keyframes sparkFly {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* ── PAGES ── */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,0,.2,1);
+}
+.page.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92) translateY(20px);
+}
+
+/* ── CARD ── */
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border-radius: 32px;
+  border: 1px solid rgba(212,168,67,0.3);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 30px 80px rgba(0,0,0,0.5),
+    0 0 60px rgba(212,168,67,0.08);
+  padding: 48px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Card inner glow */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  opacity: 0.6;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.4), transparent);
+}
+
+/* Corner ornaments */
+.ornament {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: rgba(212,168,67,0.4);
+  border-style: solid;
+  border-width: 0;
+}
+.ornament.tl { top: 16px; left: 16px; border-top-width: 2px; border-left-width: 2px; border-radius: 6px 0 0 0; }
+.ornament.tr { top: 16px; right: 16px; border-top-width: 2px; border-right-width: 2px; border-radius: 0 6px 0 0; }
+.ornament.bl { bottom: 16px; left: 16px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 6px; }
+.ornament.br { bottom: 16px; right: 16px; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 6px 0; }
+
+/* ── TYPOGRAPHY ── */
+.arabic-text {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  text-shadow: 0 0 20px rgba(212,168,67,0.5);
+}
+
+.main-icon {
+  font-size: 58px;
+  display: block;
+  margin: 12px auto;
+  filter: drop-shadow(0 0 20px rgba(212,168,67,0.6));
+  animation: iconFloat 3s ease-in-out infinite alternate;
+}
+@keyframes iconFloat {
+  from { transform: translateY(0) rotate(-3deg); filter: drop-shadow(0 0 10px rgba(212,168,67,0.4)); }
+  to   { transform: translateY(-6px) rotate(3deg); filter: drop-shadow(0 0 30px rgba(212,168,67,0.8)); }
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff9e0, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+  text-shadow: none;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: rgba(253,246,227,0.55);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 24px;
+  color: rgba(212,168,67,0.4);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.4), transparent);
+}
+
+/* Input */
+.input-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+.input-wrap::before {
+  content: '✦';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 12px;
+  z-index: 1;
+}
+input {
+  width: 100%;
+  padding: 16px 18px 16px 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,168,67,0.25);
+  border-radius: 16px;
+  color: var(--cream);
+  font-size: 16px;
+  font-family: 'Hind Siliguri', sans-serif;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+  text-align: left;
+}
+input::placeholder { color: rgba(253,246,227,0.35); }
+input:focus {
+  border-color: rgba(212,168,67,0.6);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.1), 0 0 20px rgba(212,168,67,0.1);
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Hind Siliguri', sans-serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: var(--night);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px rgba(212,168,67,0.35);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+.btn:hover::before { left: 100%; }
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 35px rgba(212,168,67,0.55);
+}
+.btn:active { transform: translateY(0); }
+
+/* ── PAGE 2 ── */
+.wish-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-shadow: 0 0 30px rgba(212,168,67,0.6);
+  margin: 12px 0 20px;
+  animation: namePulse 3s ease-in-out infinite;
+}
+@keyframes namePulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(212,168,67,0.5); }
+  50%       { text-shadow: 0 0 40px rgba(212,168,67,0.9), 0 0 80px rgba(212,168,67,0.4); }
+}
+
+.wish-msg {
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(253,246,227,0.85);
+  margin-bottom: 24px;
+  padding: 0 4px;
+}
+.wish-msg em {
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+/* Gift box */
+.gift-btn {
+  width: 100%;
+  padding: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(212,168,67,0.35);
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Hind Siliguri', sans-serif;
+  color: var(--cream);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.gift-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(212,168,67,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.gift-btn:hover::before { opacity: 1; }
+.gift-btn:hover {
+  border-color: rgba(212,168,67,0.65);
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(212,168,67,0.15);
+}
+.gift-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 6px;
+  animation: giftBounce 2s ease-in-out infinite;
+}
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30%       { transform: translateY(-5px) rotate(-5deg); }
+  60%       { transform: translateY(-3px) rotate(5deg); }
+}
+
+/* Salami reveal */
+.salami-reveal {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(26,107,74,0.2);
+  border: 1px solid rgba(42,156,110,0.4);
+  border-radius: 18px;
+  animation: revealSlide 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes revealSlide {
+  from { transform: scale(0.8) translateY(10px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+.salami-emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+.salami-text {
+  font-size: 14px;
+  color: rgba(253,246,227,0.85);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(212,168,67,0.4);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  z-index: 20;
+}
+.footer span { color: rgba(212,168,67,0.65); }
+
+/* Particle ring */
+@keyframes orbitSpin {
+  from { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Sky layers -->
+<div class="sky"></div>
+<div class="pattern-overlay"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Moon -->
+<div class="moon-wrap">
+  <div class="moon"></div>
+</div>
+
+<!-- Lanterns -->
+<div class="lanterns" id="lanterns"></div>
+
+<!-- Fireworks canvas -->
+<div class="fireworks" id="fireworks"></div>
+
+<!-- ── PAGE 1 ── -->
+<div class="page" id="page1">
+  <div class="card">
+    <div class="ornament tl"></div>
+    <div class="ornament tr"></div>
+    <div class="ornament bl"></div>
+    <div class="ornament br"></div>
+
+    <div class="arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <span class="main-icon">🕌</span>
+    <h1>Eid Mubarak</h1>
+    <p class="subtitle">ঈদ মোবারক ✦ عيد مبارك</p>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <p style="font-size:14px; color:rgba(253,246,227,0.7); margin-bottom:22px; line-height:1.7;">
+      ✨ তোর নাম লিখ, আর দেখ তোর জন্য<br>একটা বিশেষ Eid Wish অপেক্ষা করছে ❤️
+    </p>
+
+    <div class="input-wrap">
+      <input type="text" id="nameInput" placeholder="তোর নাম এখানে লিখ…" autocomplete="off">
+    </div>
+
+    <button class="btn" onclick="showWish()">
+      ✨ &nbsp; ঈদের শুভেচ্ছা দেখো &nbsp; ✨
+    </button>
+  </div>
+</div>
+
+<!-- ── PAGE 2 ── -->
+<div class="page hidden" id="page2">
+  <div class="card">
+    <div class="ornament tl"></div>
+    <div class="ornament tr"></div>
+    <div class="ornament bl"></div>
+    <div class="ornament br"></div>
+
+    <div class="arabic-text">عيد مبارك</div>
+    <span class="main-icon">🌙</span>
+    <h1>Eid Wishes</h1>
+
+    <div class="wish-name" id="wishName"></div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <p class="wish-msg">
+      🤲 আল্লাহ তোর জীবন <em>সুখ, শান্তি ও রহমতে</em> ভরে দিক<br>
+      🌙 ঈদের প্রতিটা মুহূর্ত হোক <em>আনন্দময়</em><br>
+      ⭐ তোর সব দোয়া কবুল হোক — <em>আমিন</em> 🌿
+    </p>
+
+    <div class="gift-btn" onclick="showSalami()">
+      <span class="gift-icon">🎁</span>
+      <span>ট্যাপ করো — ঈদ সালামি নাও!</span>
+    </div>
+
+    <div class="salami-reveal" id="salamiReveal">
+      <span class="salami-emoji">💵</span>
+      <p class="salami-text">
+        টাকা দিলে তুই নষ্ট হয়ে যাবি,<br>
+        তাই এই বছর দোয়া করে দিলাম!🤲<br>
+        <em style="color:var(--gold-light)">— আল্লাহ তোকে ভালো রাখুক ❤️</em>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Made with ❤️ by <span>Apon</span></div>
+
+<script>
+
+/* ── Custom cursor ── */
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  dot.style.left    = e.clientX + 'px';
+  dot.style.top     = e.clientY + 'px';
+});
+document.querySelectorAll('button, .gift-btn, input').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width  = '40px';
+    cursor.style.height = '40px';
+    cursor.style.background = 'rgba(212,168,67,0.15)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width  = '20px';
+    cursor.style.height = '20px';
+    cursor.style.background = 'transparent';
+  });
+});
+
+/* ── Stars ── */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 140; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    left: ${Math.random()*100}%;
+    top: ${Math.random()*100}%;
+    width: ${size}px;
+    height: ${size}px;
+    --dur: ${2 + Math.random()*4}s;
+    animation-delay: ${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+/* ── Lanterns ── */
+const colors = ['#d4a843','#e05c3a','#4ac0a0','#e0a034','#c06090'];
+const lanternEl = document.getElementById('lanterns');
+function spawnLantern() {
+  const l = document.createElement('div');
+  l.className = 'lantern';
+  const col = colors[Math.floor(Math.random()*colors.length)];
+  const speed = 12 + Math.random() * 10;
+  l.style.cssText = `
+    left: ${5 + Math.random()*90}%;
+    --speed: ${speed}s;
+    --col: ${col};
+    animation-delay: ${Math.random()*speed}s;
+  `;
+  l.innerHTML = `
+    <div class="lantern-string"></div>
+    <div class="lantern-body" style="background:radial-gradient(circle at 40% 30%,${col}ee,${col}88); --col:${col};"></div>
+  `;
+  lanternEl.appendChild(l);
+  setTimeout(() => l.remove(), speed * 1000 + 2000);
+}
+for (let i = 0; i < 8; i++) setTimeout(spawnLantern, i * 1800);
+setInterval(spawnLantern, 3500);
+
+/* ── Fireworks burst ── */
+function burst(x, y, count = 14) {
+  const fw = document.getElementById('fireworks');
+  const palettes = [
+    ['#ffd700','#ffec6e','#ffe084'],
+    ['#d4a843','#f0cc6e','#ffffff'],
+    ['#4ac0a0','#6ee0c0','#d4a843'],
+    ['#e05c3a','#f08060','#ffd700'],
+  ];
+  const pal = palettes[Math.floor(Math.random()*palettes.length)];
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const angle = (i / count) * 360;
+    const dist  = 60 + Math.random() * 80;
+    const rad   = angle * Math.PI / 180;
+    s.style.cssText = `
+      left: ${x}px; top: ${y}px;
+      background: ${pal[Math.floor(Math.random()*pal.length)]};
+      width: ${3 + Math.random()*3}px;
+      height: ${3 + Math.random()*3}px;
+      box-shadow: 0 0 6px currentColor;
+      --dx: ${Math.cos(rad)*dist}px;
+      --dy: ${Math.sin(rad)*dist}px;
+      --t: ${0.8 + Math.random()*0.6}s;
+      animation-delay: ${Math.random()*0.2}s;
+    `;
+    fw.appendChild(s);
+    setTimeout(() => s.remove(), 1600);
+  }
+}
+
+/* Periodic ambient bursts */
+function ambientBurst() {
+  burst(
+    80 + Math.random() * (window.innerWidth - 160),
+    60 + Math.random() * (window.innerHeight * 0.6),
+    10
+  );
+}
+setInterval(ambientBurst, 2800);
+setTimeout(ambientBurst, 800);
+
+/* ── Enter key ── */
+document.getElementById('nameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') showWish();
+});
+
+/* ── Show wish ── */
+function showWish() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) {
+    const inp = document.getElementById('nameInput');
+    inp.style.borderColor = '#e05c3a';
+    inp.style.boxShadow = '0 0 0 3px rgba(224,92,58,0.2)';
+    inp.placeholder = 'আগে নাম লিখ! 😊';
+    setTimeout(() => {
+      inp.style.borderColor = '';
+      inp.style.boxShadow = '';
+      inp.placeholder = 'তোর নাম এখানে লিখ…';
+    }, 1800);
+    return;
+  }
+  document.getElementById('wishName').textContent = '🌟 ' + name;
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.remove('hidden');
+
+  // celebration bursts
+  setTimeout(() => {
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => ambientBurst(), i * 300);
+    }
+  }, 400);
+
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+}
+
+/* ── Show salami ── */
+let salamiShown = false;
+function showSalami() {
+  if (salamiShown) return;
+  salamiShown = true;
+  const el = document.getElementById('salamiReveal');
+  el.style.display = 'block';
+  document.querySelector('.gift-btn').style.display = 'none';
+
+  // big firework
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => ambientBurst(), i * 200);
+  }
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
+}
+
+</script>
+</body>
+</html>
